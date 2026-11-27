@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import { BrandDefinition } from '../data/brands';
 import { BrandCoverArtwork } from '../assets/BrandMarks';
 import { MagazineOriginRect } from './Magazine';
@@ -12,41 +12,34 @@ export interface BrandPageProps {
 export const BrandPage: React.FC<BrandPageProps> = ({ brand, originRect, isClosing = false, onFinishClose, onBack, onSelectCategory, categorySlug, onBookRouteChange }) => {
  const [stage, setStage] = useState(originRect ? 'mounting' : 'opened');
  const [mobileSide, setMobileSide] = useState<'left' | 'right'>('left');
- const timersRef = useRef<number[]>([]);
  useEffect(() => {
  const handle = (e: KeyboardEvent) => { if(stage === 'opened') return; if(e.key === 'Escape') onBack(); if(e.key === 'ArrowRight') setMobileSide('right'); if(e.key === 'ArrowLeft') setMobileSide('left'); };
  window.addEventListener('keydown', handle); return () => window.removeEventListener('keydown', handle);
  }, [onBack, stage]);
   // Initial Lift & Open Animation Sequence
   useEffect(() => {
-    if (!originRect) {
+    if (!originRect || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setStage('opened');
       return;
     }
 
+    let r2 = 0;
+    let t1 = 0;
+    let t2 = 0;
     const r1 = requestAnimationFrame(() => {
-      const r2 = requestAnimationFrame(() => {
+      r2 = requestAnimationFrame(() => {
         setStage('lifting');
+        // Start the sequence after its first rendered frame, not during mount.
+        t1 = window.setTimeout(() => setStage('opening'), 620);
+        t2 = window.setTimeout(() => setStage('opened'), 1440);
       });
-      timersRef.current.push(r2);
     });
-
-    // 620ms: Magazine reaches center and swings open cover
-    const t1 = window.setTimeout(() => {
-      setStage('opening');
-    }, 620);
-
-    // 1400ms: Fully open and interactive
-    const t2 = window.setTimeout(() => {
-      setStage('opened');
-    }, 1400);
 
     return () => {
       cancelAnimationFrame(r1);
+      cancelAnimationFrame(r2);
       window.clearTimeout(t1);
       window.clearTimeout(t2);
-      timersRef.current.forEach((id) => window.clearTimeout(id));
-      timersRef.current = [];
     };
   }, [originRect]);
 

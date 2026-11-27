@@ -5,7 +5,7 @@
 .flip-magazine-actions:empty { display: none; }
 .flip-magazine-toolbar > button:last-child { font-size: 26px; }
 .flip-magazine-slot { flex: 1; min-height: 0; position: relative; width: 100%; }
-.flip-magazine-engine { width: 100%; height: 100%; margin: auto; }
+.flip-magazine-engine { width: 100%; height: 100%; min-width: 0 !important; min-height: 0 !important; margin: auto; }
 .flip-magazine-page { background: #f2ebdd; overflow: hidden; }
 .flip-magazine-page .edition { box-sizing: border-box; }
 .flip-magazine-navigation { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 0 3px; }
@@ -53,3 +53,32 @@
 .magazine-cart-count { font: 600 10px 'Manrope',Arial,sans-serif; }
 .flip-magazine-navigation .flip-magazine-home { border-color: #b9a78b; color: #f0e7d8; }
 @media(max-width:800px) { .flip-magazine-toolbar { gap: 6px; } .flip-magazine-toolbar > button:first-child { max-width: 30%; text-align: left; } .flip-magazine-actions .magazine-cart { min-width: 30px; } }
+
+/* Fit the visible phone viewport, including browser bars and display cutouts. */
+.flip-magazine { box-sizing: border-box; height: 100%; height: 100dvh; padding-top: env(safe-area-inset-top,0px); padding-bottom: env(safe-area-inset-bottom,0px); }
+.flip-magazine-toolbar,.flip-magazine-navigation,.flip-magazine-hint { flex-shrink: 0; }
+.flip-magazine-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.flip-magazine-slot { overflow: hidden; }
+.flip-magazine-navigation button { touch-action: manipulation; }
+@media(max-width:800px) {
+ .flip-magazine-toolbar { height: auto; min-height: 48px; }
+ .flip-magazine-navigation { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 5px; overflow: visible; padding: 6px 0 2px; }
+ .flip-magazine-navigation button { grid-column: span 2; min-width: 0; min-height: 40px; padding: 6px 3px; white-space: normal; line-height: 1.25; }
+ .flip-magazine-navigation button:nth-child(2),.flip-magazine-navigation button:last-child { grid-column: span 3; order: -1; font-size: 11px; min-height: 44px; }
+ .flip-magazine-hint { margin: 3px 0 5px; font-size: 8px; }
+}
+@media(max-height:480px) and (orientation:landscape) {
+ .flip-magazine-toolbar { height: 40px; min-height: 40px; }
+ .flip-magazine-navigation { display: flex; flex-wrap: nowrap; gap: 4px; padding: 4px 0; }
+ .flip-magazine-navigation button,.flip-magazine-navigation button:nth-child(2),.flip-magazine-navigation button:last-child { flex: 1; min-height: 38px; font-size: 9px; }
+ .flip-magazine-hint { display: none; }
+}
+
+@supports(height:100dvh) {
+ .magazine-viewer { --page-h: min(86dvh,850px); }
+ .magazine-viewer.is-lifting .magazine-viewer__book,
+ .magazine-viewer.is-opening .magazine-viewer__book,
+ .magazine-viewer.is-opened .magazine-viewer__book,
+ .magazine-viewer.is-closing-cover .magazine-viewer__book { top: calc(50dvh - var(--page-h) / 2); }
+ @media(max-width:768px) { .magazine-viewer { --page-h: min(84dvh,640px); } }
+}

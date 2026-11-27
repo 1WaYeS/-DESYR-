@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { PageFlip } from 'page-flip/dist/js/page-flip.module.js';
+import { PageFlip } from '../vendor/page-flip';
 import 'page-flip/src/Style/stPageFlip.css';
 import { BrandDefinition } from '../data/brands';
 import { EditorialInterior } from './EditorialInterior';
@@ -59,7 +59,7 @@ export function FlipMagazine({ brand, categorySlug, onRouteChange, onClose }: {
     if (!targets) return;
     const book = new PageFlip(targets.host, {
       width: 492, height: 600,
-      size: 'stretch', minWidth: 260, maxWidth: 1800, minHeight: 320, maxHeight: 1800,
+      size: 'stretch', minWidth: 260, maxWidth: 1800, minHeight: 1, maxHeight: 1800,
       startPage: indexRef.current(initialCategory.current), usePortrait: true, showCover: false,
       drawShadow: true, maxShadowOpacity: .3, flippingTime: 1050,
       autoSize: false, mobileScrollSupport: false, clickEventForward: true,
@@ -78,9 +78,33 @@ export function FlipMagazine({ brand, categorySlug, onRouteChange, onClose }: {
     book.loadFromHTML(targets.pages);
     engine.current = book;
     setPage(book.getCurrentPageIndex());
-    const observer = new ResizeObserver(() => book.update());
+    // Mobile browser bars and font loading can settle after the first layout.
+    // Coalesce measurements, and never interrupt a page turn with an update.
+    let frame = 0;
+    let disposed = false;
+    const resize = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (disposed) return;
+        if (book.getState() !== 'read') { resize(); return; }
+        book.update();
+      });
+    };
+    const observer = new ResizeObserver(resize);
     observer.observe(slot.current!);
-    return () => { observer.disconnect(); engine.current = null; book.destroy(); };
+    window.visualViewport?.addEventListener('resize', resize);
+    window.addEventListener('orientationchange', resize);
+    document.fonts.ready.then(() => { if (!disposed) resize(); });
+    resize();
+    return () => {
+      disposed = true;
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      window.visualViewport?.removeEventListener('resize', resize);
+      window.removeEventListener('orientationchange', resize);
+      engine.current = null;
+      book.destroy();
+    };
   }, [targets, brand]);
 
   const turn = (slug: string | null, selectedPage = false) => {
@@ -121,7 +145,7 @@ export function FlipMagazine({ brand, categorySlug, onRouteChange, onClose }: {
     <header className="flip-magazine-toolbar"><button onClick={() => isOutfit ? turn(baseCategory, true) : categorySlug ? turn(null) : onClose()}>{isOutfit ? '← Back to selected look' : categorySlug ? '← Collections' : '← Return to table'}</button><span className="flip-magazine-title">{brand.name}</span><div ref={toolbar} className="flip-magazine-actions"><PriceAlertsBell /></div><button onClick={onClose} aria-label="Return to magazine homepage" title="All magazines">×</button></header>
     <div ref={slot} className="flip-magazine-slot" />
     <nav className="flip-magazine-navigation" aria-label="Magazine navigation"><button className="flip-magazine-home" onClick={onClose} aria-label="Return to homepage with three magazines">← All magazines</button><button disabled={busy || page === 0} onClick={() => step('previous')}>← Previous page</button><button onClick={() => turn(null)}>Collections</button>{brand.categories.map(category => <button key={category.slug} aria-current={baseCategory === category.slug ? 'page' : undefined} onClick={() => turn(category.slug)} disabled={busy}>{category.title}</button>)}<button disabled={busy || page >= 2 + brand.categories.length * stride - (engine.current?.getOrientation() === 'portrait' ? 1 : 2)} onClick={() => step('next')}>Next page →</button></nav>
-    <p className="flip-magazine-hint">Use ← / → keys or the controls below to turn pages.</p>
+    <p className="flip-magazine-hint">Use ← / → keys or Next / Previous page to turn pages.</p>
     {targets && <>
       {createPortal(<EditorialInterior brand={brand} side="left" onSelect={turn} />, targets.pages[0])}
       {createPortal(<EditorialInterior brand={brand} side="right" onSelect={turn} />, targets.pages[1])}
