@@ -108,8 +108,10 @@ class PriceAlertTests(TestCase):
     def test_pause_resume_delete(self):
         alert=self.create();edit_alert(self.user,alert.pk,'pause');self.price('1000')
         self.assertFalse(PriceNotification.objects.exists())
+        previous_checks = list(PriceEvent.objects.filter(scope_alert=alert).values_list('pk', flat=True))
         edit_alert(self.user,alert.pk,'resume')
-        evaluate_event(PriceEvent.objects.filter(scope_alert=alert).latest('created_at').pk)
+        # Windows clocks can give two checks the same timestamp. Select the new event.
+        evaluate_event(PriceEvent.objects.filter(scope_alert=alert).exclude(pk__in=previous_checks).get().pk)
         self.assertEqual(PriceNotification.objects.count(),1)
         edit_alert(self.user,alert.pk,'delete');alert.refresh_from_db()
         self.assertEqual(alert.status,'CANCELLED');self.assertEqual(PriceNotification.objects.count(),1)

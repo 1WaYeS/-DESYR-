@@ -25,11 +25,14 @@ export function FlipMagazine({ brand, categorySlug, onRouteChange, onClose }: {
   const callbacks = useRef({ onRouteChange, onClose });
   callbacks.current = { onRouteChange, onClose };
   const initialCategory = useRef(categorySlug);
+  initialCategory.current = categorySlug;
   const [targets, setTargets] = useState<BookTargets | null>(null);
   const [page, setPage] = useState(0);
   const [busy, setBusy] = useState(false);
   const hasOutfits = supportsCompleteLook(brand.id);
   const stride = hasOutfits ? 4 : 2;
+  // Catalog metadata can arrive after opening. Rebuild only if page structure changes.
+  const structureKey = JSON.stringify([brand.id, brand.categories.map(category => category.slug), stride]);
   const isOutfit = hasOutfits && !!categorySlug?.endsWith(COMPLETE_LOOK_SUFFIX);
   const baseCategory = isOutfit ? categorySlug!.slice(0, -COMPLETE_LOOK_SUFFIX.length) : categorySlug;
   const [anchors, setAnchors] = useState<Record<string, ShoppingProduct>>({});
@@ -66,7 +69,7 @@ export function FlipMagazine({ brand, categorySlug, onRouteChange, onClose }: {
     slot.current!.appendChild(host);
     setTargets({ host, pages, toolbar: toolbar.current! });
     return () => { host.remove(); };
-  }, [brand]);
+  }, [structureKey]);
 
   useEffect(() => {
     if (!targets) return;
@@ -120,7 +123,7 @@ export function FlipMagazine({ brand, categorySlug, onRouteChange, onClose }: {
       engine.current = null;
       book.destroy();
     };
-  }, [targets, brand]);
+  }, [targets, structureKey]);
 
   const turn = (slug: string | null, selectedPage = false) => {
     const book = engine.current;

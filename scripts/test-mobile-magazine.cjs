@@ -41,6 +41,9 @@ const site = process.env.TEST_URL || 'http://localhost:5173/';
   };
   try {
     await send('Runtime.enable'); await send('Page.enable'); await send('Page.bringToFront');
+    if (process.env.DELAY_CATALOG === '1') {
+      await send('Page.addScriptToEvaluateOnNewDocument', { source: `const realFetch=window.fetch.bind(window);window.fetch=async(...args)=>{const response=await realFetch(...args);if(String(args[0]).endsWith('/api/shop/catalog/'))await new Promise(resolve=>setTimeout(resolve,3500));return response};` });
+    }
     if (process.env.LOW_SPEC === '1') {
       await send('Emulation.setCPUThrottlingRate', { rate: 4 });
       await send('Emulation.setHardwareConcurrencyOverride', { hardwareConcurrency: 2 });
