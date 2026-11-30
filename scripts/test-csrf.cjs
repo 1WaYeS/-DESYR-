@@ -1,0 +1,16 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const ts = require('typescript');
+require.extensions['.ts'] = (mod, filename) => mod._compile(ts.transpileModule(fs.readFileSync(filename, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText, filename);
+const { csrfTokenForRequest } = require('../src/shared/csrf.ts');
+global.window = { location: { href: 'https://desyr-demo.onrender.com/', origin: 'https://desyr-demo.onrender.com' } };
+global.document = { cookie: 'sessionid=example; csrftoken=current-secret' };
+assert.equal(csrfTokenForRequest('/api/shop', 'stale-secret'), 'current-secret');
+document.cookie = 'csrftoken=rotated-secret';
+assert.equal(csrfTokenForRequest('/api/price-alerts', 'stale-secret'), 'rotated-secret');
+assert.equal(csrfTokenForRequest('https://other.example/api/shop', 'backend-token'), 'backend-token');
+document.cookie = '';
+assert.equal(csrfTokenForRequest('/api/shop', 'session-token'), 'session-token');
+document.cookie = 'csrftoken=%invalid';
+assert.equal(csrfTokenForRequest('/api/shop', 'session-token'), 'session-token');
+console.log('PASS current-cookie rotation, both APIs, cross-origin isolation and missing/malformed cookie fallback');

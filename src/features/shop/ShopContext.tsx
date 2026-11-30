@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { SHOPPING_CATALOG, type ShoppingProduct } from '../../data/shopping-catalog';
 import { BRANDS } from '../../data/brands';
+import { csrfTokenForRequest } from '../../shared/csrf';
 import './shop.css';
 export type ShopVariant = {
     id: number;
@@ -141,8 +142,8 @@ export function ShopProvider({ children }: {
     const request = useCallback(async <T,>(path: string, method = 'GET', data?: unknown): Promise<T> => {
         if (!API)
             throw Error('Accounts and checkout need the DESYR server. You can still browse and save a selection on this device.');
-        const response = await fetch(API + '/' + path, { method, credentials: 'include', headers: method === 'GET' ? {} : { 'Content-Type': 'application/json', 'X-CSRFToken': csrf.current }, body: data === undefined ? undefined : JSON.stringify(data) });
-        const body = await response.json().catch(() => ({ error: 'DESYR server returned an unexpected response.' }));
+        const response = await fetch(API + '/' + path, { method, credentials: 'include', headers: method === 'GET' ? {} : { 'Content-Type': 'application/json', 'X-CSRFToken': csrfTokenForRequest(API, csrf.current) }, body: data === undefined ? undefined : JSON.stringify(data) });
+        const body = await response.json().catch(() => ({ error: response.status === 403 ? 'Your session security check failed. Refresh the page and try again.' : 'DESYR server returned an unexpected response.' }));
         if (response.status === 401) {
             setUser(null);
             setWishlist([]);

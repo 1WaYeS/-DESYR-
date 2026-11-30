@@ -1,4 +1,5 @@
 import { createContext,useCallback,useContext,useEffect,useRef,useState,type ReactNode } from 'react';
+import { csrfTokenForRequest } from '../../shared/csrf';
 import { CATALOG_PRODUCTS,PREVIEW_KEY,readPreview,createPreview,changePreview,simulatePreview,type AlertProduct,type PriceAlert,type PriceNotification,type PreviewState } from './model';
 
 type User={username:string;email:string;emailVerified:boolean};
@@ -21,7 +22,7 @@ export function PriceAlertsProvider({children}:{children:ReactNode}) {
   const [view,setView]=useState<View>(()=>window.location.hash==='#/price-alerts'?{kind:'manage'}:null);const [selectedId,setSelectedId]=useState<string|null>(null);
   const csrf=useRef('');const previewRef=useRef(preview);previewRef.current=preview;
   const request=useCallback(async(path:string,method='GET',data?:unknown)=>{
-    const response=await fetch(API+'/'+path,{method,credentials:'include',headers:method==='GET'?{}:{'Content-Type':'application/json','X-CSRFToken':csrf.current},body:data===undefined?undefined:JSON.stringify(data)});
+    const response=await fetch(API+'/'+path,{method,credentials:'include',headers:method==='GET'?{}:{'Content-Type':'application/json','X-CSRFToken':csrfTokenForRequest(API,csrf.current)},body:data===undefined?undefined:JSON.stringify(data)});
     const result=await response.json().catch(()=>({error:'The backend returned an unexpected response. Refresh and try again.'}));
     if(response.status===401&&path!=='login/'){setUser(null);setAlerts([]);setNotifications([]);}
     if(!response.ok)throw new Error(result.error||'The price-alert service is unavailable.');return result;
