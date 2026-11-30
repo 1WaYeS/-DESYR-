@@ -260,7 +260,7 @@ def admin_data(request):
     order_rows, order_page = page(orders, 'ordersPage')
     stock_rows, stock_page = page(stock, 'stockPage')
     return JsonResponse({
-        'demo': settings.DEBUG and settings.COMMERCE_EMAIL_MODE == 'console',
+        'demo': (settings.DEBUG or settings.HOSTED_DEMO) and settings.COMMERCE_EMAIL_MODE == 'console',
         'summary': {'orders':Order.objects.count(), 'pending':Order.objects.filter(status__in=['PLACED','CONFIRMED']).count(), 'orderValue':str(Order.objects.exclude(status='CANCELLED').aggregate(v=Sum('total'))['v'] or 0), 'stockUnits':Variant.objects.filter(active=True).aggregate(v=Sum('stock'))['v'] or 0, 'lowStock':Variant.objects.filter(active=True,stock__lte=3).count()},
         'permissions': {'stock':request.user.has_perm('commerce.change_variant'), 'orders':request.user.has_perm('commerce.change_order')},
         'ordersPage':order_page, 'stockPage':stock_page,

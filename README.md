@@ -185,3 +185,18 @@ Open the local website and select **Admin**. Demo username: `admin`; demo passwo
 The setup command creates eight synthetic sample orders and audited sample inventory, only in DEBUG with console email mode. It does not send emails or deliveries, and rerunning preserves subsequent inventory edits. Keep this demo account and database local. Production administrators should be provisioned separately with their own credentials.
 
 Admin regression checks: `backend\.venv\Scripts\python.exe backend/manage.py test commerce`.
+
+
+### Free faculty-demo hosting (Render + Neon)
+
+The root `render.yaml` creates one **Free** Docker web service. `Dockerfile.hosted` builds React and serves it with Django/WhiteNoise from the same HTTPS origin, including images and Django admin assets. The browser uses `/api/shop` and `/api/price-alerts`; it does not depend on third-party cookies. Neon supplies the persistent PostgreSQL database.
+
+1. Create a Neon Free project. In its **Connect** dialog, copy only the PostgreSQL connection URL (without a `psql` command or wrapping quotes). Keep it private.
+2. In Render choose **New -> Blueprint**, connect `1WaYeS/-DESYR-`, and use `main` with the root `render.yaml`. Confirm the web service plan is **Free**.
+3. Enter `DATABASE_URL` using the Neon connection URL. Set `DEMO_ADMIN_PASSWORD` to a private password of at least 12 characters. Do not use `admin` as the online password. Render generates `DJANGO_SECRET_KEY`.
+4. Apply the blueprint. Startup runs migrations and idempotent sample-data setup before starting one Gunicorn worker. Customer accounts, orders and stock remain in Neon across web-service restarts.
+5. Open the Render HTTPS URL. Online Admin username is `admin`; its password is the private value entered in Render. Local development keeps the original `admin` / `admin` demo login.
+
+This is an explicitly labelled demonstration, with `DEBUG=0`, secure cookies, server permissions, preview price alerts and no real deliveries or email sending. Real commerce retains its SMTP and database requirements. Free hosting has resource limits and can sleep when idle, so open the demonstration before presenting. Neon and Render plan limits should be checked in their dashboards. No paid database, Redis service, worker or persistent disk is declared.
+
+Hosting checks: run `backend/manage.py test commerce price_alerts desyr_backend.test_hosting`. `scripts/test-hosted-static.py` additionally checks the built hosted frontend, images, login assets, secure CSRF cookie, protected admin API and health endpoint without contacting a database. A live Neon connection and the actual Linux Docker build still need validation during the Render deployment.

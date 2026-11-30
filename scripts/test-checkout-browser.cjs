@@ -35,7 +35,7 @@ const artifactDir=path.resolve(__dirname,'../scratch/checkout-browser');fs.mkdir
  await addPiece('gorur-ghash','tshirts-polo');await addPiece('wrongs-and-rebels','pants-denims');
  assert.equal(await ev("document.querySelectorAll('[data-page=\"3\"] .nawabpur-store-link').length"),0);
  await click('.magazine-cart');await wait("document.querySelector('.checkout-flow--bag')");
- assert.equal(await ev("document.querySelectorAll('.checkout-bag-item').length"),2);assert.ok(await ev("document.querySelector('.checkout-demo-note')?.textContent.includes('Local demo')"),'Browser tests must only create local demo orders');
+ assert.equal(await ev("document.querySelectorAll('.checkout-bag-item').length"),2);assert.ok(await ev("document.querySelector('.checkout-demo-note')?.textContent.includes('No real delivery')"),'Browser tests must only create local demo orders');
  await click('.checkout-bag-item:first-child .checkout-quantity button:last-child');await wait("document.querySelector('.checkout-quantity output').textContent==='2'");await click('.checkout-bag-item:first-child .checkout-quantity button:first-child');await wait("document.querySelector('.checkout-quantity output').textContent==='1'");await shot('checkout-01-bag');
  await textClick('Continue to checkout →');await wait("document.querySelector('.checkout-flow--identity')");await shot('checkout-02-identity');
  await fill('[name=guestEmail]','guest-checkout@example.invalid');await submit('form:has([name=guestEmail])');await wait("document.querySelector('.checkout-flow--details')");

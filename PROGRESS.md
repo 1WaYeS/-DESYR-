@@ -278,3 +278,12 @@ Configured relative Vite base and local image URLs, plus hash navigation for rep
 - Admin has its own Administration header/footer, sign-in and order/inventory dashboard without customer navigation, shopping tabs or customer account messages. Added protected management shortcuts for products, customers, deliveries, support requests, returns and price alerts through Django administration. Sample-data notices remain truthful within the workspace.
 - Verified build and browser checks for both panel headings, isolated navigation, protected admin data, stock saving, login/logout and unchanged customer header labels. No authentication bypass or backend permission changes.
 - Updated locally; not pushed or deployed to GitHub Pages.
+
+
+### 30 November 2026 — Free hosted faculty-demonstration preparation
+
+- Added a root Render Free blueprint, full-stack Docker build and startup script for one same-origin React/Django web service with persistent Neon PostgreSQL. HTTPS login, cart/checkout, frontend assets and Django admin use one hostname. No paid services are declared.
+- Added PostgreSQL URL support, pool-compatible connection settings and WhiteNoise static/frontend serving. Liveness probes do not wake the database. Frontend assets are compressed in the image.
+- Added explicit hosted-demo mode with DEBUG off, secure cookies, restricted origins, eager preview tasks and one worker. It retains sample-data notices, uses no live email and does not relax real-commerce SMTP requirements. Local development remains supported.
+- Hosted sample seeding requires a private 12+ character admin password. The known local admin/admin login is never provisioned publicly; a known local password is replaced if imported. Redeploy preserves changed private passwords, sample-order counts and stock edits.
+- Same-origin frontend build, static/health/admin-cookie smoke checks and hosted setting validation pass. Final backend suite passed 76 tests with one MySQL-specific skip. The blueprint passed Render official-schema validation and declares only a Free web service with private credential prompts. Actual Neon connectivity and the Linux container build remain to be verified during Render deployment.

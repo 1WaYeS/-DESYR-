@@ -15,7 +15,7 @@ class Command(BaseCommand):
     def handle(self,*args,**options):
         stock=options['demo_stock']
         if not 0<=stock<=99: raise CommandError('Demo stock must be 0–99.')
-        if stock and not settings.DEBUG: raise CommandError('Demo stock is development-only.')
+        if stock and not (settings.DEBUG or settings.HOSTED_DEMO): raise CommandError('Demo stock needs local development or hosted-demo mode.')
         rows=json.loads((Path(__file__).resolve().parents[2]/'fixtures/catalog.json').read_text(encoding='utf-8'))
         for position,row in enumerate(rows):
             brand,_=Brand.objects.get_or_create(pk=row['brandId'],defaults={'name':row['brandName']})

@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: desyr-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.hosted
+    dockerContext: .
+    healthCheckPath: /health/
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DESYR_HOSTED_DEMO
+        value: "1"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: DEMO_ADMIN_PASSWORD
+        sync: false
+      - key: COMMERCE_ORDERING_ENABLED
+        value: "1"
+      - key: COMMERCE_EMAIL_MODE
+        value: console
+      - key: PRICE_ALERT_DELIVERY_MODE
+        value: preview
+      - key: CELERY_TASK_ALWAYS_EAGER
+        value: "1"
+      - key: TRUST_HTTPS_PROXY
+        value: "1"

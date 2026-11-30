@@ -239,7 +239,7 @@ export function ShopLayer() {
           {!isAdmin && view !== 'account' && <h3 className="customer-section-title">{title}</h3>}
           {s.loading && <p>Connecting to the studio…</p>}
           {!s.connected && <p className="shop-connection">{isAdmin ? 'The administration server is not connected. Start the DESYR backend to sign in.' : s.configured ? 'The shop server is not connected. Account and checkout actions are unavailable.' : 'Browsing mode. Accounts and checkout need a connected DESYR server.'}</p>}
-          {s.connected && s.emailMode === 'console' && !isAdmin && <p className={view === 'cart' ? 'shop-connection checkout-demo-note' : 'shop-connection'}>{view === 'cart' ? 'Local demo · No real delivery or cash collection.' : 'Sample data environment. Orders and email confirmations are for demonstration.'}</p>}
+          {s.connected && s.emailMode === 'console' && !isAdmin && <p className={view === 'cart' ? 'shop-connection checkout-demo-note' : 'shop-connection'}>{view === 'cart' ? 'Demo checkout · No real delivery or cash collection.' : 'Sample data environment. Orders and email confirmations are for demonstration.'}</p>}
           {!isAdmin && (notice || s.error) && <p className="shop-notice" role="status">{notice || s.error}</p>}
           {!isAdmin && busy && <p role="status">Saving…</p>}
           {content}

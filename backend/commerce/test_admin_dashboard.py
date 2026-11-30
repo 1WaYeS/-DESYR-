@@ -1,6 +1,8 @@
 import io
 import json
 import uuid
+import os
+from unittest.mock import patch
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Permission
 from django.core.cache import cache
@@ -99,3 +101,31 @@ class AdminDashboardTests(TestCase):
         self.variant.refresh_from_db()
         self.assertEqual(self.variant.stock,7);self.assertEqual(Order.objects.count(),count)
         self.assertEqual(Order.objects.filter(email__endswith='@demo.desyr.invalid').count(),8)
+
+    @override_settings(DEBUG=False,HOSTED_DEMO=True,COMMERCE_EMAIL_MODE='console')
+    def test_hosted_demo_rejects_known_default_password(self):
+        with patch.dict(os.environ,{'DEMO_ADMIN_PASSWORD':'admin'}):
+            with self.assertRaises(CommandError): call_command('seed_admin_demo',stdout=io.StringIO())
+        self.assertFalse(get_user_model().objects.filter(username='admin').exists())
+
+    @override_settings(DEBUG=False,HOSTED_DEMO=True,COMMERCE_EMAIL_MODE='console')
+    def test_hosted_demo_private_password_is_not_reset_by_redeploy(self):
+        with patch.dict(os.environ,{'DEMO_ADMIN_PASSWORD':'Example-Hosted-Admin-Only!842'}):
+            call_command('seed_admin_demo',stdout=io.StringIO())
+            admin=get_user_model().objects.get(username='admin')
+            self.assertTrue(admin.check_password('Example-Hosted-Admin-Only!842'))
+            admin.set_password('Changed-Private-Demo-Password!582');admin.save()
+            count=Order.objects.count()
+            call_command('seed_admin_demo',stdout=io.StringIO())
+            admin.refresh_from_db()
+            self.assertTrue(admin.check_password('Changed-Private-Demo-Password!582'))
+            self.assertEqual(Order.objects.count(),count)
+
+    @override_settings(DEBUG=True,HOSTED_DEMO=False,COMMERCE_EMAIL_MODE='console')
+    def test_hosted_import_replaces_known_local_admin_password(self):
+        call_command('seed_admin_demo',stdout=io.StringIO())
+        with override_settings(DEBUG=False,HOSTED_DEMO=True), patch.dict(os.environ,{'DEMO_ADMIN_PASSWORD':'Private-Hosted-Demo-Key!59284'}):
+            call_command('seed_admin_demo',stdout=io.StringIO())
+        admin=get_user_model().objects.get(username='admin')
+        self.assertFalse(admin.check_password('admin'))
+        self.assertTrue(admin.check_password('Private-Hosted-Demo-Key!59284'))

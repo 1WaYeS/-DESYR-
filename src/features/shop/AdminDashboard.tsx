@@ -67,7 +67,7 @@ export function AdminDashboard() {
       <a href={adminUrl+'commerce/returnrequest/'} target="_blank" rel="noopener noreferrer">Returns</a>
       <a href={adminUrl+'price_alerts/pricealert/'} target="_blank" rel="noopener noreferrer">Price alerts</a>
     </nav>
-    {data?.demo && <p className="admin-demo">Sample orders and inventory · No real delivery or payment is performed in this local environment.</p>}
+    {data?.demo && <p className="admin-demo">Sample orders and inventory · No real delivery or payment is performed in this demonstration.</p>}
     {notice && <p role="status" className="admin-success">{notice}</p>}{error && <p role="alert" className="admin-alert">{error}</p>}
     {data && <div className="admin-metrics">{[['Total orders',data.summary.orders],['Awaiting dispatch',data.summary.pending],['Order value',money(data.summary.orderValue)],['Units in stock',data.summary.stockUnits],['Low / out of stock',data.summary.lowStock]].map(([title,value])=><article key={title}><span>{title}</span><strong>{value}</strong></article>)}</div>}
     <div className="admin-tabs" role="group" aria-label="Admin sections"><button aria-pressed={tab==='orders'} onClick={()=>setTab('orders')}>Orders</button><button aria-pressed={tab==='inventory'} onClick={()=>setTab('inventory')}>Stock &amp; inventory</button></div>

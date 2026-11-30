@@ -1,10 +1,13 @@
 """Explicit, idempotent local demo setup. Never run automatically on login."""
 import uuid
+import os
 from datetime import timedelta
 from decimal import Decimal
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group, Permission
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
 from django.core.management import call_command
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
@@ -17,8 +20,11 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, **options):
-        if not settings.DEBUG or settings.COMMERCE_EMAIL_MODE != 'console':
+        if not (settings.DEBUG or settings.HOSTED_DEMO) or settings.COMMERCE_EMAIL_MODE != 'console':
             raise CommandError('Demo admin setup requires DEBUG and console email mode.')
+        password = os.environ.get('DEMO_ADMIN_PASSWORD', '') if settings.HOSTED_DEMO else 'admin'
+        if settings.HOSTED_DEMO and (len(password) < 12 or password.lower() == 'admin'):
+            raise CommandError('Set a private DEMO_ADMIN_PASSWORD of at least 12 characters in the hosting environment.')
         call_command('seed_shop', demo_stock=12, verbosity=0)
         User = get_user_model()
         admin, created = User.objects.get_or_create(username='admin', defaults={'email':'admin@demo.desyr.invalid','first_name':'Demo admin'})
@@ -26,7 +32,11 @@ class Command(BaseCommand):
             raise CommandError('An unrelated admin username already exists; no account was changed.')
         admin.is_staff = True
         admin.is_active = True
-        admin.set_password('admin')
+        if created or not settings.HOSTED_DEMO or admin.check_password('admin'):
+            if settings.HOSTED_DEMO:
+                try: validate_password(password, admin)
+                except ValidationError as error: raise CommandError(' '.join(error.messages))
+            admin.set_password(password)
         admin.save()
         group, _ = Group.objects.get_or_create(name='DESYR local demo administrators')
         group.permissions.set(Permission.objects.filter(content_type__app_label__in=['commerce','price_alerts']))
