@@ -1,0 +1,810 @@
+[
+  {
+    "id": "wr-8301191004346",
+    "name": "W&R Range Check Shacket",
+    "price": "৳ 1,899",
+    "url": "https://wrclo.com/products/w-r-range-check-shacket",
+    "description": "A check-patterned shacket for easy, structured layering.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colour": "Checkered",
+    "sourceChecked": "2026-11-15",
+    "image": "./images/shop-wr-8301191004346.jpg",
+    "brandId": "wrongs-and-rebels",
+    "brandName": "WRONGS & REBELS",
+    "category": "tops-shackets",
+    "categoryTitle": "TOPS & SHACKETS",
+    "editorial": "Boxy shirts, washed tees and shackets. Build your everyday rotation, one layer at a time.",
+    "sizeChart": {
+      "productId": "wr-8301191004346",
+      "brandId": "wrongs-and-rebels",
+      "sourceUrl": "https://wrclo.com/products/w-r-range-check-shacket",
+      "checkedOn": "2026-11-15",
+      "measurement": "Published half-chest width in cm, doubled to full circumference.",
+      "sizes": [
+        {
+          "label": "S",
+          "chestCm": 114
+        },
+        {
+          "label": "M",
+          "chestCm": 118
+        },
+        {
+          "label": "L",
+          "chestCm": 124
+        },
+        {
+          "label": "XL",
+          "chestCm": 132
+        }
+      ]
+    }
+  },
+  {
+    "id": "wr-8349443457210",
+    "name": "W&R Coast Boxy Shirt",
+    "price": "৳ 1,799",
+    "url": "https://wrclo.com/products/wr-coast-boxy-check-shirt",
+    "description": "A brown checked shirt with a boxy silhouette.",
+    "sizes": [
+      "S",
+      "M"
+    ],
+    "colour": "Brown",
+    "sourceChecked": "2026-11-15",
+    "image": "./images/shop-wr-8349443457210.jpg",
+    "brandId": "wrongs-and-rebels",
+    "brandName": "WRONGS & REBELS",
+    "category": "tops-shackets",
+    "categoryTitle": "TOPS & SHACKETS",
+    "editorial": "Boxy shirts, washed tees and shackets. Build your everyday rotation, one layer at a time.",
+    "sizeChart": {
+      "productId": "wr-8349443457210",
+      "brandId": "wrongs-and-rebels",
+      "sourceUrl": "https://wrclo.com/products/wr-coast-boxy-check-shirt",
+      "checkedOn": "2026-11-15",
+      "measurement": "Published half-chest width in cm, doubled to full circumference.",
+      "sizes": [
+        {
+          "label": "S",
+          "chestCm": 112
+        },
+        {
+          "label": "M",
+          "chestCm": 118
+        },
+        {
+          "label": "L",
+          "chestCm": 124
+        },
+        {
+          "label": "XL",
+          "chestCm": 128
+        }
+      ]
+    }
+  },
+  {
+    "id": "wr-8349525901498",
+    "name": "W&R Light Wash Fig T-shirt",
+    "price": "৳ 1,399",
+    "url": "https://wrclo.com/products/wr-light-wash-fig-boxy-tshirt",
+    "description": "A washed T-shirt with an easy, boxy fit.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colour": "Plum",
+    "sourceChecked": "2026-11-15",
+    "image": "./images/shop-wr-8349525901498.jpg",
+    "brandId": "wrongs-and-rebels",
+    "brandName": "WRONGS & REBELS",
+    "category": "tops-shackets",
+    "categoryTitle": "TOPS & SHACKETS",
+    "editorial": "Boxy shirts, washed tees and shackets. Build your everyday rotation, one layer at a time.",
+    "sizeChart": {
+      "productId": "wr-8349525901498",
+      "brandId": "wrongs-and-rebels",
+      "sourceUrl": "https://wrclo.com/products/wr-light-wash-fig-boxy-tshirt",
+      "checkedOn": "2026-11-15",
+      "measurement": "Published half-chest width in cm, doubled to full circumference.",
+      "sizes": [
+        {
+          "label": "XS",
+          "chestCm": 108
+        },
+        {
+          "label": "S",
+          "chestCm": 112
+        },
+        {
+          "label": "M",
+          "chestCm": 116
+        },
+        {
+          "label": "L",
+          "chestCm": 120
+        },
+        {
+          "label": "XL",
+          "chestCm": 124
+        },
+        {
+          "label": "XXL",
+          "chestCm": 128
+        }
+      ]
+    }
+  },
+  {
+    "id": "wr-8349485105338",
+    "name": "W&R Yard Baggy Pants",
+    "price": "৳ 1,899",
+    "url": "https://wrclo.com/products/wr-yard-baggy-denim-pants",
+    "description": "Washed denim with a relaxed, baggy silhouette.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL"
+    ],
+    "colour": "Grey Blue",
+    "sourceChecked": "2026-11-15",
+    "image": "./images/shop-wr-8349485105338.jpg",
+    "brandId": "wrongs-and-rebels",
+    "brandName": "WRONGS & REBELS",
+    "category": "pants-denims",
+    "categoryTitle": "PANTS & DENIMS",
+    "editorial": "Washed tones and relaxed proportions. Explore the denim edit and find your everyday fit.",
+    "sizeChart": {}
+  },
+  {
+    "id": "wr-8349477273786",
+    "name": "W&R Harbour Baggy Pants",
+    "price": "৳ 1,899",
+    "url": "https://wrclo.com/products/wr-harbour-baggy-denim-pants",
+    "description": "A baggy denim shape for an everyday streetwear wardrobe.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL"
+    ],
+    "colour": "Grey Blue",
+    "sourceChecked": "2026-11-15",
+    "image": "./images/shop-wr-8349477273786.jpg",
+    "brandId": "wrongs-and-rebels",
+    "brandName": "WRONGS & REBELS",
+    "category": "pants-denims",
+    "categoryTitle": "PANTS & DENIMS",
+    "editorial": "Washed tones and relaxed proportions. Explore the denim edit and find your everyday fit.",
+    "sizeChart": {}
+  },
+  {
+    "id": "wr-8349438050490",
+    "name": "W&R Moss Baggy Pants",
+    "price": "৳ 1,899",
+    "url": "https://wrclo.com/products/wr-moss-baggy-denim-pants",
+    "description": "A green-blue denim wash with faded detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "4XL"
+    ],
+    "colour": "Light Green",
+    "sourceChecked": "2026-11-15",
+    "image": "./images/shop-wr-8349438050490.jpg",
+    "brandId": "wrongs-and-rebels",
+    "brandName": "WRONGS & REBELS",
+    "category": "pants-denims",
+    "categoryTitle": "PANTS & DENIMS",
+    "editorial": "Washed tones and relaxed proportions. Explore the denim edit and find your everyday fit.",
+    "sizeChart": {}
+  },
+  {
+    "id": "wr-8301191495866",
+    "name": "W&R Vintage Olive Sweater",
+    "price": "৳ 1,999",
+    "url": "https://wrclo.com/products/w-r-vintage-olive-sweater",
+    "description": "An olive sweater with a textured, vintage finish.",
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "colour": "Olive",
+    "sourceChecked": "2026-11-15",
+    "image": "./images/shop-wr-8301191495866.jpg",
+    "brandId": "wrongs-and-rebels",
+    "brandName": "WRONGS & REBELS",
+    "category": "sweater-outwear",
+    "categoryTitle": "SWEATER & OUTWEAR",
+    "editorial": "Textured sweaters and functional jackets. Layers for the city and its changing pace.",
+    "sizeChart": {
+      "productId": "wr-8301191495866",
+      "brandId": "wrongs-and-rebels",
+      "sourceUrl": "https://wrclo.com/products/w-r-vintage-olive-sweater",
+      "checkedOn": "2026-11-15",
+      "measurement": "Published half-chest width in cm, doubled to full circumference.",
+      "sizes": [
+        {
+          "label": "S",
+          "chestCm": 106
+        },
+        {
+          "label": "M",
+          "chestCm": 112
+        },
+        {
+          "label": "L",
+          "chestCm": 118
+        }
+      ]
+    }
+  },
+  {
+    "id": "wr-8301193265338",
+    "name": "W&R Windbreaker Jacket",
+    "price": "৳ 1,999",
+    "url": "https://wrclo.com/products/w-r-windbreaker-jacket",
+    "description": "A black windbreaker for light layering.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colour": "Black",
+    "sourceChecked": "2026-11-15",
+    "image": "./images/shop-wr-8301193265338.jpg",
+    "brandId": "wrongs-and-rebels",
+    "brandName": "WRONGS & REBELS",
+    "category": "sweater-outwear",
+    "categoryTitle": "SWEATER & OUTWEAR",
+    "editorial": "Textured sweaters and functional jackets. Layers for the city and its changing pace.",
+    "sizeChart": {
+      "productId": "wr-8301193265338",
+      "brandId": "wrongs-and-rebels",
+      "sourceUrl": "https://wrclo.com/products/w-r-windbreaker-jacket",
+      "checkedOn": "2026-11-15",
+      "measurement": "Published half-chest width in cm, doubled to full circumference.",
+      "sizes": [
+        {
+          "label": "S",
+          "chestCm": 106
+        },
+        {
+          "label": "M",
+          "chestCm": 112
+        },
+        {
+          "label": "L",
+          "chestCm": 116
+        },
+        {
+          "label": "XL",
+          "chestCm": 120
+        }
+      ]
+    }
+  },
+  {
+    "id": "wr-8301191987386",
+    "name": "W&R Blue Cat Feather Sweater",
+    "price": "৳ 1,999",
+    "url": "https://wrclo.com/products/w-r-blue-cat-feather-sweater",
+    "description": "A blue textured sweater with a soft visual finish.",
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "colour": "Blue",
+    "sourceChecked": "2026-11-15",
+    "image": "./images/shop-wr-8301191987386.jpg",
+    "brandId": "wrongs-and-rebels",
+    "brandName": "WRONGS & REBELS",
+    "category": "sweater-outwear",
+    "categoryTitle": "SWEATER & OUTWEAR",
+    "editorial": "Textured sweaters and functional jackets. Layers for the city and its changing pace.",
+    "sizeChart": {
+      "productId": "wr-8301191987386",
+      "brandId": "wrongs-and-rebels",
+      "sourceUrl": "https://wrclo.com/products/w-r-blue-cat-feather-sweater",
+      "checkedOn": "2026-11-15",
+      "measurement": "Published half-chest width in cm, doubled to full circumference.",
+      "sizes": [
+        {
+          "label": "S",
+          "chestCm": 106
+        },
+        {
+          "label": "M",
+          "chestCm": 112
+        },
+        {
+          "label": "L",
+          "chestCm": 118
+        }
+      ]
+    }
+  },
+  {
+    "id": "gg-210906",
+    "name": "Diamond Knit Polo in Maroon",
+    "price": "৳ 1,500",
+    "url": "https://gorurghash.com/product/diamond-knit-polo-in-maroon/",
+    "description": "A maroon knit polo with a diamond-patterned texture.",
+    "sizes": [
+      "XXL",
+      "XL",
+      "L",
+      "M",
+      "S"
+    ],
+    "sourceChecked": "2026-11-15",
+    "image": "./images/shop-gg-210906.jpg",
+    "brandId": "gorur-ghash",
+    "brandName": "GORUR GHASH",
+    "category": "tshirts-polo",
+    "categoryTitle": "T-SHIRTS & POLO",
+    "editorial": "Knit texture, considered colour and easy everyday shapes. Meet the polo and T-shirt edit.",
+    "sizeChart": {
+      "productId": "gg-210906",
+      "brandId": "gorur-ghash",
+      "sourceUrl": "https://gorurghash.com/product/diamond-knit-polo-in-maroon/",
+      "checkedOn": "2026-11-15",
+      "measurement": "Published garment chest circumference in inches, converted to cm.",
+      "sizes": [
+        {
+          "label": "S",
+          "chestCm": 96.52
+        },
+        {
+          "label": "M",
+          "chestCm": 101.6
+        },
+        {
+          "label": "L",
+          "chestCm": 106.68
+        },
+        {
+          "label": "XL",
+          "chestCm": 111.76
+        },
+        {
+          "label": "XXL",
+          "chestCm": 116.84
+        }
+      ]
+    }
+  },
+  {
+    "id": "gg-206658",
+    "name": "Unisex Horizontal Striped Knit Polo in Forest Green",
+    "price": "৳ 1,750",
+    "url": "https://gorurghash.com/product/unisex-horizontal-striped-knit-polo-in-forest-green/",
+    "description": "A striped knit polo in forest green.",
+    "sizes": [
+      "XXL",
+      "XL",
+      "L",
+      "M",
+      "S"
+    ],
+    "sourceChecked": "2026-11-15",
+    "image": "./images/shop-gg-206658.jpg",
+    "brandId": "gorur-ghash",
+    "brandName": "GORUR GHASH",
+    "category": "tshirts-polo",
+    "categoryTitle": "T-SHIRTS & POLO",
+    "editorial": "Knit texture, considered colour and easy everyday shapes. Meet the polo and T-shirt edit.",
+    "sizeChart": {
+      "productId": "gg-206658",
+      "brandId": "gorur-ghash",
+      "sourceUrl": "https://gorurghash.com/product/unisex-horizontal-striped-knit-polo-in-forest-green/",
+      "checkedOn": "2026-11-15",
+      "measurement": "Published garment chest circumference in inches, converted to cm.",
+      "sizes": [
+        {
+          "label": "S",
+          "chestCm": 111.76
+        },
+        {
+          "label": "M",
+          "chestCm": 116.84
+        },
+        {
+          "label": "L",
+          "chestCm": 121.92
+        },
+        {
+          "label": "XL",
+          "chestCm": 127
+        }
+      ]
+    }
+  },
+  {
+    "id": "gg-268128",
+    "name": "Unisex Henley Full Sleeve Textured T-shirt in Soft White",
+    "price": "৳ 900",
+    "url": "https://gorurghash.com/product/unisex-henley-full-sleeve-textured-t-shirt-in-soft-white/",
+    "description": "A soft-white, full-sleeve textured Henley.",
+    "sizes": [
+      "L",
+      "M",
+      "S",
+      "XL",
+      "XXL"
+    ],
+    "sourceChecked": "2026-11-15",
+    "image": "./images/shop-gg-268128.jpg",
+    "brandId": "gorur-ghash",
+    "brandName": "GORUR GHASH",
+    "category": "tshirts-polo",
+    "categoryTitle": "T-SHIRTS & POLO",
+    "editorial": "Knit texture, considered colour and easy everyday shapes. Meet the polo and T-shirt edit.",
+    "sizeChart": {
+      "productId": "gg-268128",
+      "brandId": "gorur-ghash",
+      "sourceUrl": "https://gorurghash.com/product/unisex-henley-full-sleeve-textured-t-shirt-in-soft-white/",
+      "checkedOn": "2026-11-15",
+      "measurement": "Published garment chest circumference in inches, converted to cm.",
+      "sizes": [
+        {
+          "label": "S",
+          "chestCm": 106.68
+        },
+        {
+          "label": "M",
+          "chestCm": 111.76
+        },
+        {
+          "label": "L",
+          "chestCm": 116.84
+        },
+        {
+          "label": "XL",
+          "chestCm": 121.92
+        },
+        {
+          "label": "XXL",
+          "chestCm": 127
+        }
+      ]
+    }
+  },
+  {
+    "id": "gg-210609",
+    "name": "Half Sleeve Embroidered Boxy Shirt in Cream",
+    "price": "৳ 1,800",
+    "url": "https://gorurghash.com/product/half-sleeve-embroidered-boxy-shirt-in-cream/",
+    "description": "A cream boxy shirt with contrasting floral embroidery.",
+    "sizes": [
+      "L",
+      "M",
+      "S",
+      "XL",
+      "XXL"
+    ],
+    "sourceChecked": "2026-11-15",
+    "image": "./images/shop-gg-210609.jpg",
+    "brandId": "gorur-ghash",
+    "brandName": "GORUR GHASH",
+    "category": "shirts-tops",
+    "categoryTitle": "SHIRTS & TOPS",
+    "editorial": "Statement embroidery and relaxed shirts. Small details, plenty of character.",
+    "sizeChart": {
+      "productId": "gg-210609",
+      "brandId": "gorur-ghash",
+      "sourceUrl": "https://gorurghash.com/product/half-sleeve-embroidered-boxy-shirt-in-cream/",
+      "checkedOn": "2026-11-15",
+      "measurement": "Published garment chest circumference in inches, converted to cm.",
+      "sizes": [
+        {
+          "label": "S",
+          "chestCm": 114.3
+        },
+        {
+          "label": "M",
+          "chestCm": 119.38
+        },
+        {
+          "label": "L",
+          "chestCm": 124.46
+        },
+        {
+          "label": "XL",
+          "chestCm": 129.54
+        },
+        {
+          "label": "XXL",
+          "chestCm": 134.62
+        }
+      ]
+    }
+  },
+  {
+    "id": "gg-210603",
+    "name": "Half Sleeve Embroidered Boxy Shirt in Navy Blue",
+    "price": "৳ 1,800",
+    "url": "https://gorurghash.com/product/half-sleeve-embroidered-boxy-shirt-in-navy-blue/",
+    "description": "A navy embroidered shirt in a relaxed, boxy shape.",
+    "sizes": [
+      "L",
+      "M",
+      "S",
+      "XL",
+      "XXL"
+    ],
+    "sourceChecked": "2026-11-15",
+    "image": "./images/shop-gg-210603.jpg",
+    "brandId": "gorur-ghash",
+    "brandName": "GORUR GHASH",
+    "category": "shirts-tops",
+    "categoryTitle": "SHIRTS & TOPS",
+    "editorial": "Statement embroidery and relaxed shirts. Small details, plenty of character.",
+    "sizeChart": {
+      "productId": "gg-210603",
+      "brandId": "gorur-ghash",
+      "sourceUrl": "https://gorurghash.com/product/half-sleeve-embroidered-boxy-shirt-in-navy-blue/",
+      "checkedOn": "2026-11-15",
+      "measurement": "Published garment chest circumference in inches, converted to cm.",
+      "sizes": [
+        {
+          "label": "S",
+          "chestCm": 109.22
+        },
+        {
+          "label": "M",
+          "chestCm": 114.3
+        },
+        {
+          "label": "L",
+          "chestCm": 119.38
+        },
+        {
+          "label": "XL",
+          "chestCm": 124.46
+        },
+        {
+          "label": "XXL",
+          "chestCm": 129.54
+        }
+      ]
+    }
+  },
+  {
+    "id": "gg-210519",
+    "name": "Men’s Full Sleeve Safari Shirt in Olive",
+    "price": "৳ 1,600",
+    "url": "https://gorurghash.com/product/mens-full-sleeve-safari-shirt-in-olive/",
+    "description": "An olive safari shirt with full sleeves.",
+    "sizes": [
+      "L",
+      "M",
+      "S",
+      "XL",
+      "XXL"
+    ],
+    "sourceChecked": "2026-11-15",
+    "image": "./images/shop-gg-210519.jpg",
+    "brandId": "gorur-ghash",
+    "brandName": "GORUR GHASH",
+    "category": "shirts-tops",
+    "categoryTitle": "SHIRTS & TOPS",
+    "editorial": "Statement embroidery and relaxed shirts. Small details, plenty of character.",
+    "sizeChart": {
+      "productId": "gg-210519",
+      "brandId": "gorur-ghash",
+      "sourceUrl": "https://gorurghash.com/product/mens-full-sleeve-safari-shirt-in-olive/",
+      "checkedOn": "2026-11-15",
+      "measurement": "Published garment chest circumference in inches, converted to cm.",
+      "sizes": [
+        {
+          "label": "S",
+          "chestCm": 101.6
+        },
+        {
+          "label": "M",
+          "chestCm": 106.68
+        },
+        {
+          "label": "L",
+          "chestCm": 111.76
+        },
+        {
+          "label": "XL",
+          "chestCm": 116.84
+        },
+        {
+          "label": "XXL",
+          "chestCm": 121.92
+        }
+      ]
+    }
+  },
+  {
+    "id": "gg-267643",
+    "name": "Relaxed Fit Pants in Cream",
+    "price": "৳ 1,800",
+    "url": "https://gorurghash.com/product/relaxed-fit-pants-in-cream/",
+    "description": "Cream trousers with a relaxed fit.",
+    "sizes": [
+      "XXL",
+      "XL",
+      "L",
+      "M",
+      "S"
+    ],
+    "sourceChecked": "2026-11-15",
+    "image": "./images/shop-gg-267643.jpg",
+    "brandId": "gorur-ghash",
+    "brandName": "GORUR GHASH",
+    "category": "pants-outwear",
+    "categoryTitle": "PANTS & OUTWEAR",
+    "editorial": "Relaxed trousers and cargo shapes. Comfortable movement, considered silhouettes.",
+    "sizeChart": {}
+  },
+  {
+    "id": "gg-267633",
+    "name": "Relaxed Fit Pants in Black",
+    "price": "৳ 1,800",
+    "url": "https://gorurghash.com/product/relaxed-fit-pants-in-black/",
+    "description": "Black trousers with an easy, relaxed silhouette.",
+    "sizes": [
+      "XXL",
+      "XL",
+      "L",
+      "M",
+      "S"
+    ],
+    "sourceChecked": "2026-11-15",
+    "image": "./images/shop-gg-267633.jpg",
+    "brandId": "gorur-ghash",
+    "brandName": "GORUR GHASH",
+    "category": "pants-outwear",
+    "categoryTitle": "PANTS & OUTWEAR",
+    "editorial": "Relaxed trousers and cargo shapes. Comfortable movement, considered silhouettes.",
+    "sizeChart": {}
+  },
+  {
+    "id": "gg-217330",
+    "name": "Baggy Fit Cargo Pants in Off-White",
+    "price": "৳ 1,500",
+    "url": "https://gorurghash.com/product/baggy-fit-cargo-pants-in-off-white/",
+    "description": "Off-white cargo pants with a baggy fit.",
+    "sizes": [
+      "L",
+      "M",
+      "S",
+      "XL",
+      "XS",
+      "XXL"
+    ],
+    "sourceChecked": "2026-11-15",
+    "image": "./images/shop-gg-217330.jpg",
+    "brandId": "gorur-ghash",
+    "brandName": "GORUR GHASH",
+    "category": "pants-outwear",
+    "categoryTitle": "PANTS & OUTWEAR",
+    "editorial": "Relaxed trousers and cargo shapes. Comfortable movement, considered silhouettes.",
+    "sizeChart": {}
+  },
+  {
+    "id": "gz-zayrish",
+    "name": "Zayrish",
+    "price": "৳ 11,000",
+    "url": "https://guzeldesigner.studio/product/zayrish/",
+    "description": "Embroidered festive dressing, with the focus on fine detail.",
+    "sizes": [],
+    "sourceChecked": "2026-11-15",
+    "image": "./images/shop-gz-zayrish.jpg",
+    "brandId": "guzel",
+    "brandName": "GUZEL",
+    "category": "festive",
+    "categoryTitle": "ETHNIC & FESTIVE WEAR",
+    "editorial": "Festive silhouettes, delicate detail and a sense of occasion. Explore the ethnic edit, one look at a time.",
+    "sizeChart": {}
+  },
+  {
+    "id": "gz-wahaj",
+    "name": "Wahaj",
+    "price": "৳ 13,000",
+    "url": "https://guzeldesigner.studio/product/wahaj/",
+    "description": "A festive silhouette designed for special occasions.",
+    "sizes": [],
+    "sourceChecked": "2026-11-15",
+    "image": "./images/shop-gz-wahaj.jpg",
+    "brandId": "guzel",
+    "brandName": "GUZEL",
+    "category": "festive",
+    "categoryTitle": "ETHNIC & FESTIVE WEAR",
+    "editorial": "Festive silhouettes, delicate detail and a sense of occasion. Explore the ethnic edit, one look at a time.",
+    "sizeChart": {}
+  },
+  {
+    "id": "gz-zaim",
+    "name": "Zaim",
+    "price": "৳ 11,000",
+    "url": "https://guzeldesigner.studio/product/zaim/",
+    "description": "A considered addition to the ethnic and festive edit.",
+    "sizes": [],
+    "sourceChecked": "2026-11-15",
+    "image": "./images/shop-gz-zaim.jpg",
+    "brandId": "guzel",
+    "brandName": "GUZEL",
+    "category": "festive",
+    "categoryTitle": "ETHNIC & FESTIVE WEAR",
+    "editorial": "Festive silhouettes, delicate detail and a sense of occasion. Explore the ethnic edit, one look at a time.",
+    "sizeChart": {}
+  },
+  {
+    "id": "dune",
+    "name": "Dune",
+    "price": "৳ 28,000",
+    "image": "./images/nawabpur-dune.jpeg",
+    "url": "https://guzeldesigner.studio/product/dune/",
+    "description": "A relaxed olive-toned jacket with a stand collar and understated structure.",
+    "colour": "Olive",
+    "sizes": [],
+    "sourceChecked": "2026-11-15",
+    "brandId": "guzel",
+    "brandName": "GUZEL",
+    "category": "nawabpur",
+    "categoryTitle": "NAWABPUR 26",
+    "editorial": "Refined silhouettes, measured details and quiet confidence. Discover the Nawabpur 26 collection.",
+    "sizeChart": {}
+  },
+  {
+    "id": "grove",
+    "name": "Grove",
+    "price": "৳ 28,000",
+    "image": "./images/nawabpur-grove.jpeg",
+    "url": "https://guzeldesigner.studio/product/grove/",
+    "description": "A double-breasted silhouette in a muted sage tone.",
+    "colour": "Sage",
+    "sizes": [],
+    "sourceChecked": "2026-11-15",
+    "brandId": "guzel",
+    "brandName": "GUZEL",
+    "category": "nawabpur",
+    "categoryTitle": "NAWABPUR 26",
+    "editorial": "Refined silhouettes, measured details and quiet confidence. Discover the Nawabpur 26 collection.",
+    "sizeChart": {}
+  },
+  {
+    "id": "luna",
+    "name": "Luna",
+    "price": "৳ 27,000",
+    "image": "./images/nawabpur-luna.jpeg",
+    "url": "https://guzeldesigner.studio/product/luna/",
+    "description": "An ivory-toned tailored jacket with a clean profile.",
+    "colour": "Ivory",
+    "sizes": [],
+    "sourceChecked": "2026-11-15",
+    "brandId": "guzel",
+    "brandName": "GUZEL",
+    "category": "nawabpur",
+    "categoryTitle": "NAWABPUR 26",
+    "editorial": "Refined silhouettes, measured details and quiet confidence. Discover the Nawabpur 26 collection.",
+    "sizeChart": {}
+  }
+]

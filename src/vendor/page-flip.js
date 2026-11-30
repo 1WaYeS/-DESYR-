@@ -235,8 +235,8 @@ class h extends t {
     "hard" === e2 ? this.drawHard(h2) : this.drawSoft(i2, h2);
   }
   drawHard(t2 = "") {
-    const e2 = this.render.getRect().left + this.render.getRect().width / 2, i2 = this.state.hardDrawingAngle, s2 = t2 + "\n                backface-visibility: hidden;\n                -webkit-backface-visibility: hidden;\n                clip-path: none;\n                -webkit-clip-path: none;\n            " + (0 === this.orientation ? `transform-origin: ${this.render.getRect().pageWidth}px 0; 
-                   transform: translate3d(0, 0, 0) rotateY(${i2}deg);` : `transform-origin: 0 0; 
+    const e2 = this.render.getRect().left + this.render.getRect().width / 2, i2 = this.state.hardDrawingAngle, s2 = t2 + "\n                backface-visibility: hidden;\n                -webkit-backface-visibility: hidden;\n                clip-path: none;\n                -webkit-clip-path: none;\n            " + (0 === this.orientation ? `transform-origin: ${this.render.getRect().pageWidth}px 0;
+                   transform: translate3d(0, 0, 0) rotateY(${i2}deg);` : `transform-origin: 0 0;
                    transform: translate3d(${e2}px, 0, 0) rotateY(${i2}deg);`);
     this.element.style.cssText = s2;
   }
@@ -253,12 +253,12 @@ class h extends t {
   simpleDraw(t2) {
     const e2 = this.render.getRect(), i2 = e2.pageWidth, s2 = e2.height, n2 = 1 === t2 ? e2.left + e2.pageWidth : e2.left, h2 = e2.top;
     this.element.classList.add("--simple"), this.element.style.cssText = `
-            position: absolute; 
-            display: block; 
-            height: ${s2}px; 
-            left: ${n2}px; 
-            top: ${h2}px; 
-            width: ${i2}px; 
+            position: absolute;
+            display: block;
+            height: ${s2}px;
+            left: ${n2}px;
+            top: ${h2}px;
+            width: ${i2}px;
             z-index: ${this.render.getSettings().startZIndex + 1};`;
   }
   getElement() {
@@ -504,34 +504,52 @@ class g {
   }
   render(t2) {
     if (null !== this.animation) {
-      const e2 = Math.round((t2 - this.animation.startedAt) / this.animation.durationFrame);
+      // A queued RAF timestamp can precede an animation started in that frame.
+      const e2 = Math.max(0, Math.round((t2 - this.animation.startedAt) / this.animation.durationFrame));
       e2 < this.animation.frames.length ? this.animation.frames[e2]() : (this.animation.onAnimateEnd(), this.animation = null);
     }
     this.timer = t2, this.drawFrame();
   }
   start() {
-    this.update();
-    const t2 = (e2) => {
-      this.timer = e2;
-      if (this.animation !== null || this.needsDraw) {
-        this.needsDraw = false;
-        this.render(e2);
-      }
-      this.frame = requestAnimationFrame(t2);
+    this.running = true;
+    this.onVisibilityChange = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(this.frame);
+        this.frame = null;
+      } else this.requestDraw();
     };
-    this.frame = requestAnimationFrame(t2);
+    document.addEventListener("visibilitychange", this.onVisibilityChange);
+    this.update();
+  }
+  requestDraw() {
+    this.needsDraw = true;
+    this.scheduleFrame();
+  }
+  scheduleFrame() {
+    if (!this.running || this.frame != null || document.hidden) return;
+    this.frame = requestAnimationFrame((time) => {
+      this.frame = null;
+      if (!this.running) return;
+      this.needsDraw = false;
+      this.render(time);
+      if (this.animation !== null || this.needsDraw) this.scheduleFrame();
+    });
   }
   stop() {
+    this.running = false;
     cancelAnimationFrame(this.frame);
+    this.frame = null;
+    document.removeEventListener("visibilitychange", this.onVisibilityChange);
   }
   startAnimation(t2, e2, i2) {
-    this.finishAnimation(), this.animation = { frames: t2, duration: e2, durationFrame: e2 / t2.length, onAnimateEnd: i2, startedAt: this.timer };
+    this.finishAnimation(), this.animation = { frames: t2, duration: e2, durationFrame: e2 / t2.length, onAnimateEnd: i2, startedAt: performance.now() };
+    this.requestDraw();
   }
   finishAnimation() {
     null !== this.animation && (this.animation.frames[this.animation.frames.length - 1](), null !== this.animation.onAnimateEnd && this.animation.onAnimateEnd()), this.animation = null;
   }
   update() {
-    this.needsDraw = true;
+    this.requestDraw();
     this.boundsRect = null;
     const t2 = this.calculateBoundsRect();
     this.orientation !== t2 && (this.orientation = t2, this.app.updateOrientation(t2));
@@ -575,11 +593,11 @@ class g {
     this.direction = t2;
   }
   setRightPage(t2) {
-    this.needsDraw = true;
+    this.requestDraw();
     null !== t2 && t2.setOrientation(1), this.rightPage = t2;
   }
   setLeftPage(t2) {
-    this.needsDraw = true;
+    this.requestDraw();
     null !== t2 && t2.setOrientation(0), this.leftPage = t2;
   }
   setBottomPage(t2) {

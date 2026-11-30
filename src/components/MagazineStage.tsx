@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { BRANDS, BrandDefinition } from '../data/brands';
+import { BrandDefinition } from '../data/brands';
+import { useShopBrands } from '../features/shop/ShopContext';
 import { Magazine, MagazineOriginRect } from './Magazine';
 
 interface MagazineStageProps {
@@ -11,6 +12,7 @@ export const MagazineStage: React.FC<MagazineStageProps> = ({
   openingBrandId,
   onSelectBrand,
 }) => {
+  const BRANDS=useShopBrands();
   const [pickerOpen, setPickerOpen] = useState(false);
   const [activeBrandId, setActiveBrandId] = useState<BrandDefinition['id'] | null>(
     null

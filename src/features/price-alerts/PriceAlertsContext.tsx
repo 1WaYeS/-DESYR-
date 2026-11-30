@@ -10,7 +10,7 @@ interface AlertsContextValue {
   create:(id:string,discount:number,requestId:string)=>Promise<void>;change:(id:string,action:'edit'|'pause'|'resume'|'delete',discount?:number)=>Promise<void>;simulate:(id:string)=>void;signIn:(username:string,password:string)=>Promise<void>;signOut:()=>Promise<void>;clearError:()=>void;
 }
 const AlertsContext=createContext<AlertsContextValue|null>(null);
-const API=(import.meta.env.VITE_PRICE_ALERT_API_URL||'').replace(/\/$/,'');
+const API=(import.meta.env.VITE_PRICE_ALERT_API_URL || (import.meta.env.VITE_SHOP_API_URL ? import.meta.env.VITE_SHOP_API_URL.replace(/\/shop\/?$/, '/price-alerts') : import.meta.env.DEV ? '/api/price-alerts' : '')).replace(/\/$/,'');
 const configured=!!API;
 export function PriceAlertsProvider({children}:{children:ReactNode}) {
   const [preview,setPreview]=useState<PreviewState>(()=>{try{return readPreview(localStorage.getItem(PREVIEW_KEY));}catch{return readPreview(null);}});
@@ -40,6 +40,7 @@ export function PriceAlertsProvider({children}:{children:ReactNode}) {
     try{localStorage.setItem(PREVIEW_KEY,JSON.stringify(state));}catch{throw new Error('This browser could not save your alert. Allow site storage or free some space and try again.');}previewRef.current=state;setPreview(state);
   };
   useEffect(()=>{const route=()=>{if(window.location.hash==='#/price-alerts')setView({kind:'manage'});};window.addEventListener('hashchange',route);return()=>window.removeEventListener('hashchange',route);},[]);
+  useEffect(()=>{if(!configured)return;const sync=()=>{request('session/').then(session=>{csrf.current=session.csrfToken;setUser(session.user);setMode(session.mode);if(session.user)return refresh();setAlerts([]);setNotifications([]);}).catch(()=>setError('Could not refresh your account.'));};window.addEventListener('desyr-shop-auth',sync);return()=>window.removeEventListener('desyr-shop-auth',sync);},[request,refresh]);
   const currentAlerts=configured?alerts:preview.alerts;const currentNotes=configured?notifications:preview.notifications;
   const product=(id:string)=>products.find(p=>p.id===id);
   const openProduct=(id:string,themeBrandId?:string)=>{const existing=currentAlerts.find(a=>a.productId===id&&['ACTIVE','PAUSED'].includes(a.status));setError('');setMessage('');if(configured&&ready)request('products/').then(data=>setProducts(data.products)).catch(()=>setError('Could not refresh the official price. Please try again.'));setView({kind:'create',productId:id,themeBrandId:themeBrandId||CATALOG_PRODUCTS.find(p=>p.id===id)?.brandId||'gorur-ghash',editingId:existing?.id});};
@@ -57,8 +58,8 @@ export function PriceAlertsProvider({children}:{children:ReactNode}) {
     if(action==='edit'){setSelectedId(id);setView({kind:'manage'});}
   });
   const simulate=(id:string)=>{try{savePreview(simulatePreview(previewRef.current,id));setMessage('Simulated target price reached. A preview event was recorded; no email was sent.');}catch(e){setError(e instanceof Error?e.message:'Browser storage is unavailable.');}};
-  const signIn=async(username:string,password:string)=>mutate(async()=>{const session=await request('login/','POST',{username,password});csrf.current=session.csrfToken;setUser(session.user);setMode(session.mode);await refresh();});
-  const signOut=async()=>mutate(async()=>{const session=await request('logout/','POST');csrf.current=session.csrfToken;setUser(null);setAlerts([]);setNotifications([]);});
+  const signIn=async(username:string,password:string)=>mutate(async()=>{const session=await request('login/','POST',{username,password});csrf.current=session.csrfToken;setUser(session.user);setMode(session.mode);await refresh();window.dispatchEvent(new Event('desyr-auth-change'));});
+  const signOut=async()=>mutate(async()=>{const session=await request('logout/','POST');csrf.current=session.csrfToken;setUser(null);setAlerts([]);setNotifications([]);window.dispatchEvent(new Event('desyr-auth-change'));});
   return <AlertsContext.Provider value={{alerts:currentAlerts,notifications:currentNotes,mode,configured,user,ready,busy,error,message,view,selectedId,product,openProduct,openManager:()=>{setError('');setMessage('');setView({kind:'manage'});if(configured&&user)refresh().catch(()=>setError('Could not refresh your alerts.'));},close:()=>{setView(null);if(window.location.hash==='#/price-alerts')window.history.replaceState({},'','#/');},select:setSelectedId,create,change,simulate,signIn,signOut,clearError:()=>setError('')}}>{children}</AlertsContext.Provider>;
 }
 export function usePriceAlerts(){const context=useContext(AlertsContext);if(!context)throw new Error('PriceAlertsProvider is missing.');return context;}

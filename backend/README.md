@@ -1,5 +1,7 @@
 # DESYR price drop alerts backend
 
+The backend now also contains `commerce`, the shared accounts/catalog/cart/COD-order app. Follow the commerce section in [the root README](../README.md). Price alerts reuse its Django users, sessions and confirmed email identities. The sections below describe the price-alert module specifically.
+
 This is the price-alert module for the existing React magazine website. It does not implement cart, checkout, payments, registration or orders. It uses Django's existing user model and a small product-price mirror that an official catalog integration must populate.
 
 The frontend on GitHub Pages defaults to an explicitly labelled **browser preview**. Preview alerts and simulated price events stay in that browser and never send email. Setting `VITE_PRICE_ALERT_API_URL` connects the same interface to this backend; failed API calls never silently fall back to local preview storage.

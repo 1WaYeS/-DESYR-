@@ -7,19 +7,21 @@ import { Header } from './components/Header';
 import { MagazineStage } from './components/MagazineStage';
 import { BrandPage } from './components/BrandPage';
 import { MagazineOriginRect } from './components/Magazine';
+import { ShopProvider, useShopBrands } from './features/shop/ShopContext';
+import { ShopLayer } from './features/shop/ShopUI';
 
 interface RouteState {
   brandSlug: string | null;
   categorySlug: string | null;
 }
 
-function getRouteFromLocation(): RouteState {
+function getRouteFromLocation(brands: BrandDefinition[] = BRANDS): RouteState {
   const path = (window.location.hash.slice(1) || '/').replace(/\/+$/, '');
   const match = path.match(/^\/brands\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/i);
   if (!match) return { brandSlug: null, categorySlug: null };
 
   const brandSlug = match[1].toLowerCase();
-  const brand = BRANDS.find((b) => b.slug === brandSlug);
+  const brand = brands.find((b) => b.slug === brandSlug);
   if (!brand) return { brandSlug: null, categorySlug: null };
 
   let rawCat = match[2]?.toLowerCase() ?? null;
@@ -39,8 +41,11 @@ function getRouteFromLocation(): RouteState {
   return { brandSlug: brand.slug, categorySlug: validCat };
 }
 
-export const App: React.FC = () => {
-  const [route, setRoute] = useState<RouteState>(() => getRouteFromLocation());
+const AppContent: React.FC = () => {
+  const brands=useShopBrands();
+  const brandsRef=useRef(brands);brandsRef.current=brands;
+  const [route, setRoute] = useState<RouteState>(() => getRouteFromLocation(brands));
+  useEffect(()=>{const next=getRouteFromLocation(brands);setRoute(previous=>previous.brandSlug===next.brandSlug&&previous.categorySlug===next.categorySlug?previous:next);},[brands]);
   const [originRect, setOriginRect] = useState<MagazineOriginRect | null>(null);
   const [isClosingToFloor, setIsClosingToFloor] = useState<boolean>(false);
   const routeRef = useRef<RouteState>(route);
@@ -78,7 +83,7 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     const handlePopState = () => {
-      const next = getRouteFromLocation();
+      const next = getRouteFromLocation(brandsRef.current);
       const prev = routeRef.current;
 
       if (prev.brandSlug !== null && next.brandSlug === null) {
@@ -144,7 +149,7 @@ export const App: React.FC = () => {
   }, []);
 
   const activeBrand =
-    BRANDS.find((b) => b.slug === route.brandSlug) ?? null;
+    brands.find((b) => b.slug === route.brandSlug) ?? null;
 
   return (
     <PriceAlertsProvider><div className="app-shell">
@@ -177,8 +182,10 @@ export const App: React.FC = () => {
 
 
       <PriceAlertsLayer />
+      <ShopLayer />
     </div></PriceAlertsProvider>
   );
 };
 
+export const App:React.FC=()=> <ShopProvider><AppContent/></ShopProvider>;
 export default App;

@@ -1,15 +1,17 @@
 import { BrandDefinition } from '../data/brands';
 import './editorial-interior.css';
+import { useShop } from '../features/shop/ShopContext';
 
 export function EditorialInterior({ brand, side, onSelect }: {
   brand: BrandDefinition; side: 'left' | 'right'; onSelect?: (slug: string) => void;
 }) {
+  const shop=useShop();
   const guzel = brand.id === 'guzel';
   const rebels = brand.id === 'wrongs-and-rebels';
-  const category = (index: number) => brand.categories[index];
-  const link = (index: number) => <button className="edition-link" onClick={() => onSelect?.(category(index).slug)}>Explore collection <span aria-hidden="true">→</span></button>;
+  const category = (index: number) => {const original=brand.categories[index];const live=shop.collections.find(c=>c.brand_id===brand.id&&c.slug===original.slug);return {...original,title:live?.title||original.title};};
+  const link = (index: number) => <button className="edition-link" onClick={() => onSelect?.(category(index).slug)}>Shop {category(index).title} <span aria-hidden="true">→</span></button>;
   const title = (index: number) => <h2><span>{category(index).number} /</span>{guzel ? index === 1 ? <>NAWABPUR<strong className="edition-year">26</strong></> : <>ETHNIC &amp;<br /><em className="edition-category-line">FESTIVE WEAR</em></> : category(index).title}</h2>;
-  const photo = (src: string, alt: string, className = '') => <img className={className} src={`./images/${src}`} alt={alt} draggable={false} />;
+  const photo = (src: string, alt: string, className = '') => <img decoding="async" className={className} src={`./images/${src}`} alt={alt} draggable={false} />;
   return <article className={`edition edition--${brand.id} edition--${side}`}>
     <header className="edition-running"><strong>{brand.name}</strong><span>{guzel ? 'A STUDY IN FORM' : rebels ? 'THE URBAN ISSUE' : 'THE EVERYDAY EDIT'}</span></header>
     {side === 'left' ? guzel ? <div className="edition-atelier">

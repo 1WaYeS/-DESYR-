@@ -2,7 +2,7 @@
 import json
 from functools import wraps
 from django.conf import settings
-from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth import authenticate, login, logout, get_user_model
 from django.core.cache import cache
 from django.http import JsonResponse
 from django.middleware.csrf import get_token
@@ -69,9 +69,10 @@ def sign_in(request):
     limit(request,'login',10)
     data = body(request)
     username, password = data.get('username'), data.get('password')
-    if not isinstance(username,str) or not isinstance(password,str) or len(username)>150 or len(password)>1024:
+    if not isinstance(username,str) or not isinstance(password,str) or len(username)>254 or len(password)>1024:
         raise DomainError('Enter your account username and password.')
-    user = authenticate(request,username=username,password=password)
+    account=get_user_model().objects.filter(email__iexact=username).order_by('pk').first() if '@' in username else None
+    user = authenticate(request,username=account.username if account else username,password=password)
     if not user:
         raise DomainError('The username or password is incorrect.',401)
     login(request,user)

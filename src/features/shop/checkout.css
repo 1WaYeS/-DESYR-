@@ -1,0 +1,181 @@
+.checkout-flow { position: relative; }
+.shop-panel .checkout-demo-note { padding: 7px 12px; margin: 0 0 14px; font-size: 10px; }
+.shop-panel .checkout-steps {
+  display: flex; align-items: center; gap: 0; padding: 0 0 22px; margin: 0 0 24px;
+  border-bottom: 1px solid #d6cbb8; overflow: visible;
+}
+.checkout-steps > span { display: flex; align-items: center; gap: 9px; color: #7a786d; font-size: 12px; }
+.checkout-steps > span:not(:last-child)::after { content: ''; height: 1px; width: clamp(15px, 5vw, 75px); background: #d1c7b5; margin: 0 15px; }
+.checkout-steps b { width: 24px; height: 24px; border: 1px solid #bbb39f; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 400; }
+.checkout-steps [aria-current] { color: #283a28; font-weight: 600; }
+.checkout-steps [aria-current] b { color: #fff; background: #283a28; border-color: #283a28; }
+.checkout-sr-heading { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px !important; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.checkout-columns { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, .85fr); gap: 36px; align-items: start; }
+.shop-panel form.checkout-columns { gap: 36px; }
+.checkout-columns > * { min-width: 0; }
+.checkout-eyebrow { display: block; font-size: 10px; letter-spacing: .19em; margin: 10px 0 14px; }
+.shop-panel .checkout-text-button { background: transparent; border: 0; padding: 6px 0; text-decoration: underline; text-underline-offset: 4px; font-size: 12px; }
+.checkout-bag-items > .checkout-text-button { margin-top: 15px; }
+.checkout-bag-item { display: grid; grid-template-columns: 125px minmax(0, 1fr); gap: 25px; padding: 20px 0 26px; border-bottom: 1px solid #c9bca6; }
+.checkout-bag-item:first-child { padding-top: 0; }
+.checkout-bag-item > img { width: 125px; height: 166px; object-fit: cover; background: #ebe7dc; }
+.checkout-bag-item small, .checkout-mini-items small { font-size: 9px; letter-spacing: .13em; }
+.checkout-bag-item h3, .checkout-mini-items p, .receipt-order-items h4, .receipt-lines p { overflow-wrap: anywhere; }
+.shop-panel .checkout-bag-item h3 { margin: 7px 0; font-size: 27px; }
+.checkout-bag-item p { font-size: 12px; }
+.checkout-item-bottom { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin: 16px 0 6px; }
+.checkout-item-bottom > strong { font-size: 18px; font-weight: 400; white-space: nowrap; }
+.checkout-quantity { display: flex; align-items: center; border: 1px solid #bdb098; }
+.shop-panel .checkout-quantity button { border: 0; padding: 7px 12px; font-size: 18px; }
+.checkout-quantity output { display: inline-block; min-width: 25px; text-align: center; font-size: 13px; }
+.checkout-summary { padding: 24px; background: #ece7db; align-self: start; }
+.shop-panel .checkout-summary h3 { margin: 0 0 23px; font-size: 32px; }
+.checkout-summary > div { display: flex; justify-content: space-between; gap: 16px; margin: 13px 0; }
+.checkout-summary strong { white-space: nowrap; font-weight: 500; }
+.checkout-summary small { display: block; font-size: 10px; line-height: 1.6; color: #69675b; }
+.checkout-shipping-row > span { min-width: 0; }
+.checkout-grand-total { border-top: 1px solid #b9ad95; padding-top: 18px; margin-top: 22px !important; align-items: center; }
+.checkout-grand-total > span { font-size: 11px; letter-spacing: .12em; }
+.checkout-grand-total strong { font: 30px 'Cormorant Garamond', Georgia, serif; }
+.checkout-summary .shop-primary { width: 100%; margin-top: 20px; }
+.checkout-stock-error { color: #763b29; font-size: 12px; }
+.checkout-empty { padding: 55px 10px; text-align: center; }
+.checkout-empty button { margin: 12px 8px; }
+.checkout-identity { grid-template-columns: 1fr 1fr; padding: 20px 0 36px; gap: 45px; }
+.shop-panel .checkout-identity h3 { font-size: 34px; }
+.checkout-identity > section + section { border-left: 1px solid #c9bca6; padding-left: 45px; }
+.checkout-identity form { margin: 24px 0 16px; }
+.checkout-identity > section > small { font-size: 12px; color: #69675b; }
+.checkout-auth-links { display: flex; justify-content: space-between; gap: 14px; }
+.checkout-address-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+.checkout-address-wide { grid-column: 1 / -1; }
+.checkout-details-form h3 { margin: 24px 0 10px; }
+.checkout-details-form input[readonly] { color: #69675b; }
+.checkout-details-form > aside { border-left: 1px solid #c9bca6; padding-left: 28px; }
+.checkout-details-form > aside > .shop-primary { width: 100%; margin-top: 16px; }
+.checkout-details-summary { background: none; padding: 12px 0; }
+.checkout-mini-items article { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; gap: 15px; align-items: center; padding: 16px 0; border-bottom: 1px solid #d5cbb8; }
+.checkout-mini-items img { width: 62px; height: 82px; object-fit: cover; }
+.checkout-mini-items p { font: 21px/1.25 'Cormorant Garamond', Georgia, serif; margin: 6px 0; }
+.checkout-mini-items span { font-size: 11px; }
+.checkout-mini-items strong { font-weight: 400; font-size: 15px; white-space: nowrap; }
+.checkout-review-form > section + section { border-left: 1px solid #c9bca6; padding-left: 28px; }
+.checkout-review-form .checkout-summary { padding: 0; background: transparent; }
+.checkout-section-heading { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+.checkout-review-form address { font-style: normal; line-height: 1.9; overflow-wrap: anywhere; padding: 8px 0; }
+.checkout-cod { border: 1px solid #bfb39b; padding: 18px; margin: 20px 0 16px; }
+.checkout-cod strong { font-size: 11px; letter-spacing: .17em; }
+.checkout-cod p { font-size: 13px; }
+.checkout-terms { font-size: 11px; color: #656257; }
+.checkout-review-form > section > small { display: block; font-size: 10px; margin-top: 10px; }
+.checkout-place-order { width: 100%; margin-top: 14px; }
+.checkout-message { padding: 14px 18px; margin-bottom: 20px !important; background: #f1e8d8; border-left: 3px solid #8b5b35; }
+.checkout-saving { position: sticky; top: 0; display: flex; align-items: center; gap: 12px; padding: 15px; background: #e5e9dc; z-index: 3; }
+.checkout-saving i { width: 16px; height: 16px; border: 2px solid #a5b39a; border-top-color: #29432c; border-radius: 50%; animation: desyr-saving-spin .8s linear infinite; flex-shrink: 0; }
+.checkout-confirmation { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: 24px 45px; align-items: start; padding: 5px 5px 0; }
+.shop-panel .checkout-confirmation-copy > h3 { font-size: clamp(34px, 3.8vw, 49px); font-weight: 400; line-height: 1.1; margin: 18px 0 25px; }
+.receipt-order-status { display: flex; flex-wrap: wrap; gap: 13px; align-items: center; margin: 10px 0 20px; }
+.receipt-order-status > strong { font-weight: 500; font-size: 14px; }
+.receipt-order-status > span { font-size: 9px; letter-spacing: .08em; padding: 4px 9px; border: 1px solid #8fa084; color: #41553a; text-transform: uppercase; }
+.receipt-order-items { margin: 24px 0; border-top: 1px solid #c6b99f; }
+.receipt-order-items article { display: flex; gap: 18px; padding: 17px 0; border-bottom: 1px solid #c6b99f; align-items: center; }
+.receipt-order-items img { width: 72px; height: 94px; object-fit: cover; background: #e6e2d5; }
+.receipt-order-items small { font-size: 9px; letter-spacing: .14em; }
+.receipt-order-items h4 { font: 24px/1.2 'Cormorant Garamond', Georgia, serif; margin: 7px 0; }
+.receipt-order-items p { font-size: 11px; }
+.checkout-actions { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.receipt-privacy-note { font-size: 10px; color: #706b60; margin-top: 22px !important; }
+.receipt-privacy-note span { overflow-wrap: anywhere; }
+.receipt-station { width: 100%; max-width: 400px; margin: 0 auto; padding-top: 6px; }
+.receipt-machine {
+  width: 100%; height: 165px; position: relative; z-index: 2; border-radius: 26px 26px 18px 18px;
+  background: radial-gradient(ellipse at 20% 15%, #6b6b64 0, transparent 62%), repeating-linear-gradient(114deg, #ffffff03 0 1px, #00000003 1px 3px), linear-gradient(150deg, #55564f, #30332d 75%);
+  border: 1px solid #242720; box-shadow: inset 0 2px 3px #ffffff3b, inset 0 -7px 8px #0007, 0 13px 20px -8px #17181080;
+}
+.receipt-machine::before { content: ''; position: absolute; inset: 7px 8px 32px; border: 1px solid #ffffff0c; border-radius: 19px; pointer-events: none; }
+.receipt-machine-top { display: flex; align-items: center; justify-content: space-between; padding: 24px 27px 15px; }
+.receipt-machine-top > span { color: #e9e4d8; font: 12px Georgia, serif; letter-spacing: .4em; text-shadow: 0 1px 2px #000; }
+.receipt-indicator { display: block; width: 7px; height: 7px; background: #d6ffd1; border-radius: 50%; box-shadow: 0 0 5px 2px #86da6e, 0 0 15px #8be17c; }
+.receipt-station[data-stage=printing] .receipt-indicator { animation: desyr-led-pulse .75s ease-in-out infinite alternate; }
+.receipt-machine-screen { margin: 0 31px; padding: 12px 7px; background: #11170f; color: #d9e9c4; border: 1px solid #10140c; border-radius: 5px; box-shadow: inset 0 3px 8px #000, 0 1px 1px #fff2; text-align: center; font: 10px/1.4 'Courier New', monospace; letter-spacing: .025em; }
+.receipt-machine-slot { position: absolute; height: 11px; bottom: 14px; left: 9%; right: 9%; background: #0b0e09; border-radius: 5px; box-shadow: inset 0 3px 4px #000, 0 1px 1px #8886; }
+.receipt-output { position: relative; z-index: 1; width: 84%; margin: -21px auto 0; overflow: hidden; filter: drop-shadow(1px 10px 7px #30291535); }
+.receipt-paper { background: repeating-linear-gradient(0deg, #e8e0cc0a 0 1px, transparent 1px 3px), #fffdf3; color: #1a1d16; padding: 29px 22px 28px; font: 10px/1.6 'Courier New', monospace; transform: translateY(0); }
+.receipt-station[data-stage=printing] .receipt-paper { animation: desyr-receipt-feed 4.7s linear both; }
+.receipt-paper header { text-align: center; display: flex; align-items: center; flex-direction: column; }
+.receipt-paper header > strong { font: 26px Georgia, serif; letter-spacing: .3em; padding-left: .3em; }
+.receipt-paper header > span { font-size: 8px; letter-spacing: .16em; margin: 2px 0 15px; }
+.receipt-paper header > b { font-size: 10px; letter-spacing: .035em; }
+.receipt-paper time { font-size: 8px; margin-top: 5px; }
+.receipt-lines { border-top: 1px dashed #7f7a6c; margin-top: 17px; }
+.receipt-lines section { padding: 12px 0 0; }
+.receipt-lines section > b { font-size: 9px; letter-spacing: .04em; }
+.shop-panel .receipt-lines p { font-size: 10px; margin: 3px 0; line-height: 1.5; }
+.receipt-lines section > div, .receipt-totals > div { display: flex; justify-content: space-between; gap: 8px; }
+.receipt-lines section > div > span:last-child, .receipt-totals > div > :last-child { white-space: nowrap; }
+.receipt-totals { border-top: 1px dashed #7f7a6c; border-bottom: 1px dashed #7f7a6c; margin-top: 16px; padding: 12px 0; }
+.receipt-totals > div { margin: 3px 0; }
+.receipt-totals > div > span:first-child { font-size: 8px; }
+.receipt-totals > .receipt-total { margin-top: 10px; font-size: 12px; }
+.receipt-paper footer { text-align: center; margin-top: 17px; }
+.receipt-paper footer > b { letter-spacing: .08em; font-size: 10px; }
+.shop-panel .receipt-paper footer p { font-size: 9px; margin: 5px 0; line-height: 1.5; }
+.receipt-live-status { text-align: center; font-size: 10px; color: #656255; margin: 15px 0 3px !important; }
+.receipt-tools { display: flex; justify-content: center; gap: 24px; }
+.shop-panel .receipt-tools button { padding: 8px 0; border: 0; text-decoration: underline; text-underline-offset: 4px; font-size: 12px; }
+.receipt-file-hint { display: block; text-align: center; color: #716c60; font-size: 9px; }
+.receipt-progress { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 20px; padding: 18px 0 4px; margin: 0; list-style: none; }
+.receipt-progress li { display: flex; gap: 9px; align-items: center; font: 17px 'Cormorant Garamond', Georgia, serif; color: #777267; }
+.receipt-progress li:not(:last-child)::after { content: ''; width: 45px; height: 1px; background: #cabda5; margin-left: 9px; }
+.receipt-progress li > span { width: 23px; height: 23px; border: 1px solid #9c917e; border-radius: 50%; display: grid; place-items: center; font: 10px Inter, sans-serif; }
+.receipt-progress .is-done { color: #32452e; }
+.receipt-progress .is-current > span { background: #283a28; color: #fff; border-color: #283a28; }
+@keyframes desyr-saving-spin { to { transform: rotate(360deg); } }
+@keyframes desyr-led-pulse { from { opacity: .55; } to { opacity: 1; } }
+@keyframes desyr-receipt-feed {
+  0% { transform: translateY(-100%); } 10%,14% { transform: translateY(-88%); }
+  22%,26% { transform: translateY(-76%); } 34%,38% { transform: translateY(-64%); }
+  46%,50% { transform: translateY(-52%); } 58%,62% { transform: translateY(-40%); }
+  70%,74% { transform: translateY(-28%); } 82%,86% { transform: translateY(-15%); }
+  95%,100% { transform: translateY(0); }
+}
+@media(max-width:900px) {
+  .checkout-columns, .shop-panel form.checkout-columns { gap: 24px; }
+  .checkout-confirmation { grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); gap: 20px; }
+  .checkout-bag-item { grid-template-columns: 95px minmax(0, 1fr); gap: 16px; }
+  .checkout-bag-item > img { width: 95px; height: 130px; }
+  .checkout-identity > section + section { padding-left: 24px; }
+}
+@media(max-width:700px) {
+  .checkout-columns, .shop-panel form.checkout-columns, .checkout-confirmation { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .shop-panel .checkout-steps { padding-bottom: 16px; margin-bottom: 20px; justify-content: space-between; }
+  .checkout-steps > span { gap: 5px; font-size: 10px; }
+  .checkout-steps > span:not(:last-child)::after { display: none; }
+  .checkout-steps b { width: 19px; height: 19px; font-size: 9px; }
+  .checkout-identity > section + section, .checkout-details-form > aside, .checkout-review-form > section + section { border-left: 0; border-top: 1px solid #c9bca6; padding: 22px 0 0; }
+  .checkout-identity { padding-top: 0; }
+  .shop-panel .checkout-identity h3 { font-size: 30px; }
+  .checkout-address-grid { grid-template-columns: minmax(0, 1fr); }
+  .checkout-address-wide { grid-column: auto; }
+  .checkout-bag-item { grid-template-columns: 85px minmax(0, 1fr); gap: 14px; }
+  .checkout-bag-item > img { width: 85px; height: 118px; }
+  .shop-panel .checkout-bag-item h3 { font-size: 23px; }
+  .checkout-item-bottom { gap: 8px; }
+  .checkout-item-bottom > strong { font-size: 15px; }
+  .shop-panel .checkout-quantity button { padding: 5px 9px; }
+  .checkout-mini-items article { gap: 10px; grid-template-columns: 55px minmax(0, 1fr) auto; }
+  .checkout-mini-items img { width: 55px; height: 74px; }
+  .checkout-mini-items p { font-size: 19px; }
+  .checkout-mini-items strong { font-size: 12px; }
+  .checkout-confirmation .receipt-station { grid-row: 1; max-width: 350px; }
+  .checkout-confirmation-copy { grid-row: 2; }
+  .receipt-progress { grid-row: 3; gap: 10px; flex-wrap: wrap; }
+  .receipt-progress li { font-size: 13px; gap: 5px; }
+  .receipt-progress li:not(:last-child)::after { width: 12px; margin-left: 1px; }
+  .receipt-progress li > span { width: 19px; height: 19px; font-size: 9px; }
+  .receipt-order-items img { width: 60px; height: 80px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .receipt-station[data-stage=printing] .receipt-paper { animation: none; transform: none; }
+  .receipt-station[data-stage=printing] .receipt-indicator, .checkout-saving i { animation: none; }
+}

@@ -106,6 +106,7 @@ export const Magazine: React.FC<MagazineProps> = ({
       onPointerDown={handlePointerDown}
       onPointerEnter={handlePointerEnter}
       onPointerMove={(event) => {
+        if (document.documentElement.classList.contains('desyr-lightweight')) return;
         if (event.pointerType !== 'mouse') return;
         const rect = event.currentTarget.getBoundingClientRect();
         const x = Math.max(-1, Math.min(1, (event.clientX - rect.left) / rect.width * 2 - 1));

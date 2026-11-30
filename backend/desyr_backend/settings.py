@@ -14,7 +14,7 @@ SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY') or (get_random_secret_key() if 
 if not SECRET_KEY:
     raise ImproperlyConfigured('Set DJANGO_SECRET_KEY for production.')
 ALLOWED_HOSTS = os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
-INSTALLED_APPS = ['django.contrib.admin','django.contrib.auth','django.contrib.contenttypes','django.contrib.sessions','django.contrib.messages','django.contrib.staticfiles','corsheaders','price_alerts']
+INSTALLED_APPS = ['django.contrib.admin','django.contrib.auth','django.contrib.contenttypes','django.contrib.sessions','django.contrib.messages','django.contrib.staticfiles','corsheaders','price_alerts','commerce']
 MIDDLEWARE = ['django.middleware.security.SecurityMiddleware','corsheaders.middleware.CorsMiddleware','django.contrib.sessions.middleware.SessionMiddleware','django.middleware.common.CommonMiddleware','django.middleware.csrf.CsrfViewMiddleware','django.contrib.auth.middleware.AuthenticationMiddleware','django.contrib.messages.middleware.MessageMiddleware','django.middleware.clickjacking.XFrameOptionsMiddleware']
 ROOT_URLCONF = 'desyr_backend.urls'
 TEMPLATES = [{'BACKEND':'django.template.backends.django.DjangoTemplates','DIRS':[],'APP_DIRS':True,'OPTIONS':{'context_processors':['django.template.context_processors.request','django.contrib.auth.context_processors.auth','django.contrib.messages.context_processors.messages']}}]
@@ -70,3 +70,11 @@ DEFAULT_FROM_EMAIL=os.environ.get('DEFAULT_FROM_EMAIL','DESYR <preview@example.i
 if not DEBUG and PRICE_ALERT_DELIVERY_MODE=='smtp' and (not EMAIL_HOST or '@example.invalid' in DEFAULT_FROM_EMAIL):
     raise ImproperlyConfigured('Configure a verified sender and SMTP service.')
 DATA_UPLOAD_MAX_MEMORY_SIZE=32768
+COMMERCE_ORDERING_ENABLED = os.environ.get('COMMERCE_ORDERING_ENABLED', '0') == '1'
+COMMERCE_RETURN_DAYS = int(os.environ.get('COMMERCE_RETURN_DAYS', '7'))
+COMMERCE_EMAIL_MODE = os.environ.get('COMMERCE_EMAIL_MODE', 'console' if DEBUG else 'smtp')
+COMMERCE_EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend' if COMMERCE_EMAIL_MODE == 'console' else 'django.core.mail.backends.smtp.EmailBackend'
+if not DEBUG and COMMERCE_ORDERING_ENABLED and COMMERCE_EMAIL_MODE != 'smtp':
+    raise ImproperlyConfigured('Configure commerce SMTP before accepting production orders.')
+if not DEBUG and COMMERCE_ORDERING_ENABLED and (not EMAIL_HOST or '@example.invalid' in DEFAULT_FROM_EMAIL):
+    raise ImproperlyConfigured('A verified commerce email sender and SMTP host are required.')
